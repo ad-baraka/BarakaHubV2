@@ -9,6 +9,7 @@ import type { NewJoiner } from "@shared/schema";
 const mockJoiners: NewJoiner[] = [
   {
     id: "1",
+    invitationId: "inv-1",
     firstName: "Sarah",
     lastName: "Johnson",
     email: "sarah.johnson@company.com",
@@ -28,6 +29,7 @@ const mockJoiners: NewJoiner[] = [
   },
   {
     id: "2",
+    invitationId: "inv-2",
     firstName: "Michael",
     lastName: "Chen",
     email: "michael.chen@company.com",
@@ -47,6 +49,7 @@ const mockJoiners: NewJoiner[] = [
   },
   {
     id: "3",
+    invitationId: "inv-3",
     firstName: "Emily",
     lastName: "Rodriguez",
     email: "emily.rodriguez@company.com",

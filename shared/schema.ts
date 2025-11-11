@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, decimal, date, timestamp } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, decimal, date, timestamp, boolean } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -17,8 +17,34 @@ export const insertUserSchema = createInsertSchema(users).pick({
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 
+export const invitations = pgTable("invitations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: text("email").notNull(),
+  token: text("token").notNull().unique(),
+  position: text("position").notNull(),
+  department: text("department").notNull(),
+  salary: decimal("salary", { precision: 10, scale: 2 }).notNull(),
+  equityShares: text("equity_shares"),
+  vestingYears: text("vesting_years"),
+  isUsed: boolean("is_used").notNull().default(false),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  usedAt: timestamp("used_at"),
+});
+
+export const insertInvitationSchema = createInsertSchema(invitations).omit({
+  id: true,
+  token: true,
+  isUsed: true,
+  createdAt: true,
+  usedAt: true,
+});
+
+export type InsertInvitation = z.infer<typeof insertInvitationSchema>;
+export type Invitation = typeof invitations.$inferSelect;
+
 export const newJoiners = pgTable("new_joiners", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  invitationId: varchar("invitation_id").references(() => invitations.id),
   firstName: text("first_name").notNull(),
   lastName: text("last_name").notNull(),
   email: text("email").notNull(),
@@ -48,3 +74,15 @@ export const insertNewJoinerSchema = createInsertSchema(newJoiners).omit({
 
 export type InsertNewJoiner = z.infer<typeof insertNewJoinerSchema>;
 export type NewJoiner = typeof newJoiners.$inferSelect;
+
+// Schema for public form submission (new joiner fills out)
+export const publicOnboardingSchema = z.object({
+  token: z.string(),
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  phone: z.string().min(1, "Phone number is required"),
+  address: z.string().min(1, "Address is required"),
+  startDate: z.string().min(1, "Start date is required"),
+});
+
+export type PublicOnboardingFormData = z.infer<typeof publicOnboardingSchema>;

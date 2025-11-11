@@ -3,6 +3,7 @@ import { JoinerCard } from '../joiner-card';
 export default function JoinerCardExample() {
   const mockJoiner = {
     id: "1",
+    invitationId: "inv-1",
     firstName: "Sarah",
     lastName: "Johnson",
     email: "sarah.johnson@company.com",

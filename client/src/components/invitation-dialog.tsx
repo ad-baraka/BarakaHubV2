@@ -1,0 +1,236 @@
+import { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { insertInvitationSchema } from "@shared/schema";
+import { Send } from "lucide-react";
+
+interface InvitationDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+const formSchema = insertInvitationSchema.extend({
+  email: z.string().email("Invalid email address"),
+});
+
+export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      position: "",
+      department: "",
+      salary: "",
+      equityShares: undefined,
+      vestingYears: undefined,
+    },
+  });
+
+  const sendInvitation = useMutation({
+    mutationFn: async (data: z.infer<typeof formSchema>) => {
+      const response = await apiRequest("POST", "/api/invitations", data);
+      return await response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Invitation sent!",
+        description: "The new joiner will receive an email with the onboarding link.",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/invitations"] });
+      form.reset();
+      onOpenChange(false);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Failed to send invitation",
+        description: error.message || "Please try again later.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
+    sendInvitation.mutate(values);
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-[600px]" data-testid="dialog-invitation">
+        <DialogHeader>
+          <DialogTitle>Send Onboarding Invitation</DialogTitle>
+          <DialogDescription>
+            Send an email invitation to a new joiner. They'll fill out their personal details
+            via a secure link.
+          </DialogDescription>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email Address *</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="email"
+                      placeholder="newjoiner@company.com"
+                      {...field}
+                      data-testid="input-invitation-email"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="position"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Position *</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Software Engineer"
+                        {...field}
+                        data-testid="input-invitation-position"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="department"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Department *</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Engineering"
+                        {...field}
+                        data-testid="input-invitation-department"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="salary"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Annual Salary (USD) *</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      placeholder="100000"
+                      {...field}
+                      data-testid="input-invitation-salary"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="equityShares"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Equity Shares</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="10000"
+                        {...field}
+                        value={field.value ?? ""}
+                        data-testid="input-invitation-equity"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="vestingYears"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Vesting (Years)</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="4"
+                        {...field}
+                        value={field.value ?? ""}
+                        data-testid="input-invitation-vesting"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="flex gap-3 pt-4">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => onOpenChange(false)}
+                className="flex-1"
+                data-testid="button-cancel-invitation"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="submit"
+                className="flex-1"
+                disabled={sendInvitation.isPending}
+                data-testid="button-send-invitation"
+              >
+                <Send className="w-4 h-4 mr-2" />
+                {sendInvitation.isPending ? "Sending..." : "Send Invitation"}
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+}

@@ -1,0 +1,150 @@
+# Employee Onboarding System
+
+## Overview
+An automated employee onboarding platform that streamlines the new hire process through email invitations, online form submissions, and automated document generation. The system integrates with DocuSign for electronic signatures and supports multi-stage document workflows.
+
+## Architecture
+
+### Email Invitation Workflow
+1. **Admin sends invitation** - HR admin enters new joiner's email, position, department, and compensation details
+2. **System generates unique token** - Creates a secure, one-time-use onboarding link
+3. **Mock email sent** - Currently using console logging (see Email Integration below)
+4. **New joiner completes form** - Accesses public onboarding page via unique token
+5. **Data auto-populates** - Information appears in admin dashboard
+6. **Documents generated** - Admin can create and send offer letter, contract, and ESOP agreement
+
+### Tech Stack
+- **Frontend**: React, Tailwind CSS, Shadcn UI, Wouter (routing), TanStack Query
+- **Backend**: Express.js, Node.js
+- **Database**: PostgreSQL (Neon) with Drizzle ORM
+- **Storage**: In-memory storage (MemStorage) for development
+- **Email**: Mock email service (console logging)
+
+## Database Schema
+
+### Tables
+1. **invitations** - Stores email invitations with unique tokens
+   - Fields: id, email, token, position, department, salary, equityShares, vestingYears, isUsed, createdAt, usedAt
+   
+2. **new_joiners** - Stores completed onboarding submissions
+   - Fields: id, invitationId (FK), firstName, lastName, email, phone, address, position, department, startDate, salary, equityShares, vestingYears, document statuses, createdAt
+
+3. **users** - Admin users (not currently implemented)
+
+## API Endpoints
+
+### Invitations
+- `POST /api/invitations` - Send onboarding invitation
+- `GET /api/invitations` - Get all invitations (admin)
+- `GET /api/invitations/:token` - Verify invitation token
+
+### Onboarding
+- `POST /api/onboarding` - Submit public onboarding form
+
+### Joiners
+- `GET /api/joiners` - Get all new joiners (admin)
+- `PATCH /api/joiners/:id/documents/:docType` - Update document status
+
+## Email Integration
+
+**Current Status**: Using mock email service that logs to console
+
+**To add real email service**:
+1. Choose a service:
+   - **Resend** (recommended) - https://resend.com (free tier: 3,000 emails/month)
+   - **SendGrid** - https://sendgrid.com (free tier: 100 emails/day)
+   - **Gmail API** - Requires OAuth setup
+
+2. Install SDK:
+   ```bash
+   npm install resend
+   # or
+   npm install @sendgrid/mail
+   ```
+
+3. Add API key to secrets:
+   - Resend: `RESEND_API_KEY`
+   - SendGrid: `SENDGRID_API_KEY`
+
+4. Update `server/email.ts`:
+   ```typescript
+   import { Resend } from 'resend';
+   const resend = new Resend(process.env.RESEND_API_KEY);
+   
+   export async function sendEmail(options: EmailOptions): Promise<void> {
+     await resend.emails.send({
+       from: 'onboarding@yourdomain.com',
+       to: options.to,
+       subject: options.subject,
+       html: options.html,
+     });
+   }
+   ```
+
+## DocuSign Integration (Planned)
+
+**Required Environment Variables**:
+- `DOCUSIGN_INTEGRATION_KEY`
+- `DOCUSIGN_USER_ID`
+- `DOCUSIGN_ACCOUNT_ID`
+- `DOCUSIGN_PRIVATE_KEY`
+
+**Setup Steps**:
+1. Create DocuSign developer account at https://developers.docusign.com
+2. Generate RSA key pair in Apps & Keys
+3. Grant consent via OAuth flow
+4. Install SDK: `npm install docusign-esign`
+5. Implement JWT authentication in `server/docusign.ts`
+
+## Development
+
+### Running the App
+```bash
+npm install
+npm run dev
+```
+
+### Database Setup
+The application uses in-memory storage by default. To use PostgreSQL:
+1. Ensure DATABASE_URL is set
+2. Run migrations: `npm run db:push`
+
+### Testing the Invitation Flow
+1. Click "Send Invitation" on dashboard
+2. Fill in new joiner details
+3. Check console logs for "mock email" output
+4. Copy the onboarding link from logs
+5. Open link in new tab/browser
+6. Complete the form
+7. Verify data appears in dashboard
+
+## Future Enhancements
+- Add real email service integration
+- Implement DocuSign for document signing
+- Add authentication for admin users
+- Create document template editor
+- Implement sequential document workflow (offer → contract → ESOP)
+- Add document status tracking and reminders
+- Create employee dashboard for viewing documents
+- Add document storage and retrieval
+
+## Project Structure
+```
+client/
+  src/
+    components/       # Reusable UI components
+    pages/           # Page components
+    lib/             # Utilities and config
+server/
+  routes.ts         # API routes
+  storage.ts        # Data storage interface
+  email.ts          # Email service
+shared/
+  schema.ts         # Database schema and types
+```
+
+## Notes
+- The `/onboard/:token` route is public (no sidebar/auth)
+- All other routes require the sidebar layout
+- Mock email content is logged to server console
+- Invitation tokens are single-use and invalidated after form submission
