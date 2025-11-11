@@ -42,11 +42,15 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
     resolver: zodResolver(formSchema),
     defaultValues: {
       email: "",
+      firstName: "",
+      lastName: "",
       position: "",
       department: "",
       salary: "",
       equityShares: undefined,
       vestingYears: undefined,
+      vacationDays: undefined,
+      remoteVacationDays: undefined,
     },
   });
 
@@ -90,6 +94,44 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="firstName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>First Name *</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="John"
+                        {...field}
+                        data-testid="input-invitation-first-name"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="lastName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Last Name *</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Doe"
+                        {...field}
+                        data-testid="input-invitation-last-name"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
             <FormField
               control={form.control}
               name="email"
@@ -200,6 +242,48 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
                         {...field}
                         value={field.value ?? ""}
                         data-testid="input-invitation-vesting"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="vacationDays"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Vacation Days</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="20"
+                        {...field}
+                        value={field.value ?? ""}
+                        data-testid="input-invitation-vacation-days"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="remoteVacationDays"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Remote Vacation Days</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="10"
+                        {...field}
+                        value={field.value ?? ""}
+                        data-testid="input-invitation-remote-vacation-days"
                       />
                     </FormControl>
                     <FormMessage />

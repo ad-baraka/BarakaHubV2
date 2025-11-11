@@ -27,7 +27,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         invitation.email,
         onboardingLink,
         invitation.position,
-        invitation.department
+        invitation.department,
+        invitation.firstName,
+        invitation.lastName
       );
       
       await sendEmail(emailContent);
@@ -79,6 +81,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         invitation: {
           position: invitation.position,
           department: invitation.department,
+          firstName: invitation.firstName,
+          lastName: invitation.lastName,
         }
       });
     } catch (error: any) {
@@ -122,6 +126,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         salary: invitation.salary,
         equityShares: invitation.equityShares ?? null,
         vestingYears: invitation.vestingYears ?? null,
+        vacationDays: invitation.vacationDays ?? null,
+        remoteVacationDays: invitation.remoteVacationDays ?? null,
       });
       
       // Mark invitation as used

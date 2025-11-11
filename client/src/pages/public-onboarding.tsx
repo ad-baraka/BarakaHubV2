@@ -41,6 +41,14 @@ export default function PublicOnboarding() {
     },
   });
 
+  // Pre-fill first and last name from invitation when loaded
+  useEffect(() => {
+    if (invitationData?.firstName && invitationData?.lastName) {
+      form.setValue("firstName", invitationData.firstName);
+      form.setValue("lastName", invitationData.lastName);
+    }
+  }, [invitationData, form]);
+
   useEffect(() => {
     const verifyToken = async () => {
       try {
@@ -165,6 +173,9 @@ export default function PublicOnboarding() {
           <p className="text-muted-foreground">
             You've been invited to join as a <strong>{invitationData?.position}</strong> in the{" "}
             <strong>{invitationData?.department}</strong> department.
+          </p>
+          <p className="text-sm text-muted-foreground mt-2">
+            Please confirm your personal details below to complete your onboarding.
           </p>
         </div>
 

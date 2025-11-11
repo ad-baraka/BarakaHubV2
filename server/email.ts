@@ -25,7 +25,9 @@ export function generateOnboardingEmail(
   recipientEmail: string,
   onboardingLink: string,
   position: string,
-  department: string
+  department: string,
+  firstName: string,
+  lastName: string
 ): EmailOptions {
   const html = `
 <!DOCTYPE html>
@@ -44,6 +46,10 @@ export function generateOnboardingEmail(
     
     <!-- Body -->
     <div style="padding: 32px 24px;">
+      <p style="color: #374151; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
+        Hi <strong>${firstName} ${lastName}</strong>,
+      </p>
+      
       <p style="color: #374151; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
         Congratulations! We're excited to have you join us as a <strong>${position}</strong> in our <strong>${department}</strong> team.
       </p>

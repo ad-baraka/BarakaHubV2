@@ -20,12 +20,16 @@ export type User = typeof users.$inferSelect;
 export const invitations = pgTable("invitations", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   email: text("email").notNull(),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
   token: text("token").notNull().unique(),
   position: text("position").notNull(),
   department: text("department").notNull(),
   salary: decimal("salary", { precision: 10, scale: 2 }).notNull(),
   equityShares: text("equity_shares"),
   vestingYears: text("vesting_years"),
+  vacationDays: text("vacation_days"),
+  remoteVacationDays: text("remote_vacation_days"),
   isUsed: boolean("is_used").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   usedAt: timestamp("used_at"),
@@ -56,6 +60,8 @@ export const newJoiners = pgTable("new_joiners", {
   salary: decimal("salary", { precision: 10, scale: 2 }).notNull(),
   equityShares: text("equity_shares"),
   vestingYears: text("vesting_years"),
+  vacationDays: text("vacation_days"),
+  remoteVacationDays: text("remote_vacation_days"),
   offerLetterStatus: text("offer_letter_status").notNull().default("pending"),
   contractStatus: text("contract_status").notNull().default("pending"),
   esopStatus: text("esop_status").notNull().default("pending"),
@@ -76,6 +82,7 @@ export type InsertNewJoiner = z.infer<typeof insertNewJoinerSchema>;
 export type NewJoiner = typeof newJoiners.$inferSelect;
 
 // Schema for public form submission (new joiner fills out)
+// Note: First and last name come from invitation, just needs to be confirmed
 export const publicOnboardingSchema = z.object({
   token: z.string(),
   firstName: z.string().min(1, "First name is required"),
