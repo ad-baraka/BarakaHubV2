@@ -106,7 +106,7 @@ export default function DashboardNew() {
               <p className="text-muted-foreground mb-4">
                 Send your first invitation to get started
               </p>
-              <Button onClick={() => setInvitationDialogOpen(true)}>
+              <Button onClick={() => setInvitationDialogOpen(true)} className="border-2 border-white">
                 <Send className="w-4 h-4 mr-2" />
                 Send Invitation
               </Button>
