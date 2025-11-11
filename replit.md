@@ -1,4 +1,4 @@
-# Employee Onboarding System
+# Baraka Employee Onboarding System
 
 ## Overview
 An automated employee onboarding platform that streamlines the new hire process through email invitations, online form submissions, and automated document generation. The system integrates with DocuSign for electronic signatures and supports multi-stage document workflows.

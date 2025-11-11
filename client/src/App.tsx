@@ -39,7 +39,7 @@ function AppWithSidebar({ children }: { children: React.ReactNode }) {
           <header className="flex items-center gap-2 border-b px-6 py-3">
             <SidebarTrigger data-testid="button-sidebar-toggle" />
             <div className="flex-1">
-              <h2 className="text-lg font-semibold">Employee Onboarding System</h2>
+              <h2 className="text-lg font-semibold">Baraka Employee Onboarding System</h2>
             </div>
           </header>
           <main className="flex-1 overflow-auto p-8">
