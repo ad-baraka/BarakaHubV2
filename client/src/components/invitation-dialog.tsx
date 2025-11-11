@@ -49,6 +49,7 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
       salary: "",
       equityShares: undefined,
       vestingYears: undefined,
+      cliffYears: undefined,
       vacationDays: undefined,
       remoteVacationDays: undefined,
     },
@@ -208,7 +209,7 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
               )}
             />
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-3 gap-4">
               <FormField
                 control={form.control}
                 name="equityShares"
@@ -242,6 +243,26 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
                         {...field}
                         value={field.value ?? ""}
                         data-testid="input-invitation-vesting"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="cliffYears"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Cliff (Years)</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="1"
+                        {...field}
+                        value={field.value ?? ""}
+                        data-testid="input-invitation-cliff"
                       />
                     </FormControl>
                     <FormMessage />

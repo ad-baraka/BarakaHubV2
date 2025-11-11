@@ -126,6 +126,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         salary: invitation.salary,
         equityShares: invitation.equityShares ?? null,
         vestingYears: invitation.vestingYears ?? null,
+        cliffYears: invitation.cliffYears ?? null,
         vacationDays: invitation.vacationDays ?? null,
         remoteVacationDays: invitation.remoteVacationDays ?? null,
       });
