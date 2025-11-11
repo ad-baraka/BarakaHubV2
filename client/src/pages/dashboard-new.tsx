@@ -41,6 +41,7 @@ export default function DashboardNew() {
         <Button 
           onClick={() => setInvitationDialogOpen(true)}
           data-testid="button-send-invitation"
+          className="border-2 border-white"
         >
           <Send className="w-4 h-4 mr-2" />
           Send Invitation
