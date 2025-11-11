@@ -22,6 +22,10 @@ export function JoinerCard({ joiner, onViewDetails, onSendDocuments }: JoinerCar
       <CardContent className="space-y-4">
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
+            <span className="text-muted-foreground">Email</span>
+            <span className="font-medium text-xs">{joiner.email}</span>
+          </div>
+          <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Position</span>
             <span className="font-medium" data-testid={`text-position-${joiner.id}`}>{joiner.position}</span>
           </div>
@@ -34,9 +38,39 @@ export function JoinerCard({ joiner, onViewDetails, onSendDocuments }: JoinerCar
             <span className="font-medium">{joiner.startDate}</span>
           </div>
           <div className="flex justify-between text-sm">
-            <span className="text-muted-foreground">Email</span>
-            <span className="font-medium text-xs">{joiner.email}</span>
+            <span className="text-muted-foreground">Salary</span>
+            <span className="font-medium">${Number(joiner.salary).toLocaleString()}</span>
           </div>
+          {joiner.equityShares && (
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Equity Shares</span>
+              <span className="font-medium">{joiner.equityShares}</span>
+            </div>
+          )}
+          {joiner.vestingYears && (
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Vesting Years</span>
+              <span className="font-medium">{joiner.vestingYears}</span>
+            </div>
+          )}
+          {joiner.cliffYears && (
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Cliff Years</span>
+              <span className="font-medium">{joiner.cliffYears}</span>
+            </div>
+          )}
+          {joiner.vacationDays && (
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Vacation Days</span>
+              <span className="font-medium">{joiner.vacationDays}</span>
+            </div>
+          )}
+          {joiner.remoteVacationDays && (
+            <div className="flex justify-between text-sm">
+              <span className="text-muted-foreground">Remote Vacation Days</span>
+              <span className="font-medium">{joiner.remoteVacationDays}</span>
+            </div>
+          )}
         </div>
 
         <div className="flex gap-2">
