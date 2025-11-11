@@ -2,16 +2,20 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { JoinerCard } from "@/components/joiner-card";
 import { InvitationDialog } from "@/components/invitation-dialog";
-import { Users, FileText, CheckCircle, Clock, Send } from "lucide-react";
+import { Users, FileText, CheckCircle, Clock, Send, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
-import type { NewJoiner } from "@shared/schema";
+import type { NewJoiner, Invitation } from "@shared/schema";
 
 export default function DashboardNew() {
   const [invitationDialogOpen, setInvitationDialogOpen] = useState(false);
 
   const { data: joiners = [], isLoading } = useQuery<NewJoiner[]>({
     queryKey: ["/api/joiners"],
+  });
+
+  const { data: invitations = [], isLoading: invitationsLoading } = useQuery<Invitation[]>({
+    queryKey: ["/api/invitations"],
   });
 
   const stats = {
@@ -92,6 +96,59 @@ export default function DashboardNew() {
             <p className="text-xs text-muted-foreground mt-1">Next 30 days</p>
           </CardContent>
         </Card>
+      </div>
+
+      <div>
+        <h2 className="text-xl font-semibold mb-4">Invitations Sent</h2>
+        {invitationsLoading ? (
+          <div className="text-center py-12 text-muted-foreground">Loading...</div>
+        ) : invitations.length === 0 ? (
+          <Card>
+            <CardContent className="text-center py-12">
+              <Mail className="w-12 h-12 mx-auto mb-4 text-muted-foreground" />
+              <h3 className="text-lg font-semibold mb-2">No invitations sent yet</h3>
+              <p className="text-muted-foreground mb-4">
+                Send your first invitation to get started
+              </p>
+              <Button onClick={() => setInvitationDialogOpen(true)} className="border-2 border-white">
+                <Send className="w-4 h-4 mr-2" />
+                Send Invitation
+              </Button>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardContent className="p-6">
+              <div className="space-y-4">
+                {invitations.map((invitation) => (
+                  <div
+                    key={invitation.id}
+                    data-testid={`invitation-${invitation.id}`}
+                    className="flex items-center justify-between p-4 rounded-md border border-card-border hover-elevate"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
+                        <Mail className="w-5 h-5 text-muted-foreground" />
+                      </div>
+                      <div>
+                        <p className="font-medium" data-testid={`invitation-name-${invitation.id}`}>
+                          {invitation.firstName} {invitation.lastName}
+                        </p>
+                        <p className="text-sm text-muted-foreground" data-testid={`invitation-email-${invitation.id}`}>
+                          {invitation.email}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-sm font-medium">{invitation.position}</p>
+                      <p className="text-xs text-muted-foreground">{invitation.department}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       <div>

@@ -66,6 +66,7 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
         description: "The new joiner will receive an email with the onboarding link.",
       });
       queryClient.invalidateQueries({ queryKey: ["/api/invitations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/joiners"] });
       form.reset();
       onOpenChange(false);
     },
