@@ -6,7 +6,7 @@ An automated employee onboarding platform that streamlines the new hire process 
 ## Architecture
 
 ### Email Invitation Workflow
-1. **Admin selects template** - Choose from three templates: Full Time Employee - DIFC, Contractor - DIFC, or Contractor
+1. **Admin selects template** - Choose from four templates: Full Time Employee - DIFC, Contractor - DIFC, Contractor, or Contractor - Marketing
 2. **Admin sends invitation** - HR admin enters new joiner's email, position, department, probation period, notice period, start date, and compensation details
 3. **System generates unique token** - Creates a secure, one-time-use onboarding link
 4. **Mock email sent** - Currently using console logging (see Email Integration below)
@@ -116,6 +116,7 @@ The application uses in-memory storage by default. To use PostgreSQL:
    - Full Time Employee - DIFC
    - Contractor - DIFC
    - Contractor
+   - Contractor - Marketing
 3. Fill in new joiner details (template is displayed in dialog)
 4. Check console logs for "mock email" output
 5. Copy the onboarding link from logs
@@ -179,6 +180,7 @@ shared/
 1. **Full Time Employee - DIFC** - Standard full-time employment contract for DIFC employees
 2. **Contractor - DIFC** - Independent contractor agreement for DIFC-based contractors
 3. **Contractor** - Standard independent contractor agreement
+4. **Contractor - Marketing** - Independent contractor agreement for marketing contractors
 
 ### Implementation Details
 - Template selection is the first step in the invitation workflow

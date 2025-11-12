@@ -48,6 +48,7 @@ const templateNames: Record<string, string> = {
   "full-time-difc": "Full Time Employee - DIFC",
   "contractor-difc": "Contractor - DIFC",
   "contractor": "Contractor",
+  "contractor-marketing": "Contractor - Marketing",
 };
 
 export function InvitationDialog({ open, onOpenChange, template }: InvitationDialogProps) {

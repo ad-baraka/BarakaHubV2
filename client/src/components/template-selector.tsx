@@ -33,6 +33,12 @@ const templates = [
     description: "Standard independent contractor agreement",
     icon: FileText,
   },
+  {
+    id: "contractor-marketing",
+    name: "Contractor - Marketing",
+    description: "Independent contractor agreement for marketing contractors",
+    icon: Briefcase,
+  },
 ];
 
 export function TemplateSelector({ open, onOpenChange, onSelectTemplate }: TemplateSelectorProps) {
