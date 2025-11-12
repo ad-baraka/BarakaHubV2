@@ -158,12 +158,14 @@ The application uses in-memory storage by default. To use PostgreSQL:
 **Note:** The Send Invitation section appears before Onboarding Documents in the sidebar menu.
 
 ### Key Features
+- **Collapsible sidebar** - Toggle button in header collapses sidebar to icon-only mode (20rem expanded, 3rem collapsed)
 - Collapsible Human Resources section (open by default)
 - Nested collapsible Send Invitation section with template shortcuts
 - Settings positioned at bottom of sidebar
 - Active route highlighting
 - Smooth expand/collapse animations with rotating chevron icon
 - Template buttons in sidebar directly open invitation dialog with pre-selected template
+- Wider sidebar (20rem) accommodates longer template names like "Full Time Employee - DIFC"
 
 ## Project Structure
 ```

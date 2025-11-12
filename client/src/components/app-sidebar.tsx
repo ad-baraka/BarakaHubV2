@@ -71,7 +71,7 @@ export function AppSidebar() {
                                     onClick={() => openInvitationWith(template.id)}
                                     data-testid={`button-template-${template.id}`}
                                   >
-                                    <span className="text-sm">{template.displayName}</span>
+                                    <span>{template.displayName}</span>
                                   </SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                               ))}
