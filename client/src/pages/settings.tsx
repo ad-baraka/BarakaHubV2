@@ -57,6 +57,7 @@ export default function Settings() {
               checked={isDark}
               onCheckedChange={toggleTheme}
               data-testid="switch-theme-toggle"
+              className="border-2 border-white"
             />
           </div>
         </CardContent>
