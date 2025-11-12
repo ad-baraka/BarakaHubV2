@@ -2,13 +2,16 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { JoinerCard } from "@/components/joiner-card";
 import { InvitationDialog } from "@/components/invitation-dialog";
+import { TemplateSelector } from "@/components/template-selector";
 import { Users, FileText, CheckCircle, Clock, Send, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import type { NewJoiner, Invitation } from "@shared/schema";
 
 export default function DashboardNew() {
+  const [templateSelectorOpen, setTemplateSelectorOpen] = useState(false);
   const [invitationDialogOpen, setInvitationDialogOpen] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState<string>("");
 
   const { data: joiners = [], isLoading } = useQuery<NewJoiner[]>({
     queryKey: ["/api/joiners"],
@@ -33,6 +36,22 @@ export default function DashboardNew() {
     console.log('Send documents for joiner:', id);
   };
 
+  const handleOpenTemplateSelector = () => {
+    setTemplateSelectorOpen(true);
+  };
+
+  const handleSelectTemplate = (template: string) => {
+    setSelectedTemplate(template);
+    setInvitationDialogOpen(true);
+  };
+
+  const handleInvitationDialogChange = (open: boolean) => {
+    setInvitationDialogOpen(open);
+    if (!open) {
+      setSelectedTemplate("");
+    }
+  };
+
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
@@ -43,7 +62,7 @@ export default function DashboardNew() {
           </p>
         </div>
         <Button 
-          onClick={() => setInvitationDialogOpen(true)}
+          onClick={handleOpenTemplateSelector}
           data-testid="button-send-invitation"
           className="border-2 border-white"
         >
@@ -110,7 +129,7 @@ export default function DashboardNew() {
               <p className="text-muted-foreground mb-4">
                 Send your first invitation to get started
               </p>
-              <Button onClick={() => setInvitationDialogOpen(true)} className="border-2 border-white">
+              <Button onClick={handleOpenTemplateSelector} className="border-2 border-white" data-testid="button-send-invitation-invitations">
                 <Send className="w-4 h-4 mr-2" />
                 Send Invitation
               </Button>
@@ -163,7 +182,7 @@ export default function DashboardNew() {
               <p className="text-muted-foreground mb-4">
                 Send your first invitation to get started
               </p>
-              <Button onClick={() => setInvitationDialogOpen(true)} className="border-2 border-white">
+              <Button onClick={handleOpenTemplateSelector} className="border-2 border-white" data-testid="button-send-invitation-joiners">
                 <Send className="w-4 h-4 mr-2" />
                 Send Invitation
               </Button>
@@ -183,9 +202,16 @@ export default function DashboardNew() {
         )}
       </div>
 
+      <TemplateSelector
+        open={templateSelectorOpen}
+        onOpenChange={setTemplateSelectorOpen}
+        onSelectTemplate={handleSelectTemplate}
+      />
+      
       <InvitationDialog
         open={invitationDialogOpen}
-        onOpenChange={setInvitationDialogOpen}
+        onOpenChange={handleInvitationDialogChange}
+        template={selectedTemplate}
       />
     </div>
   );

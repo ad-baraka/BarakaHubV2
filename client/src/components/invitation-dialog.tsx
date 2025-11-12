@@ -29,13 +29,20 @@ import { Send } from "lucide-react";
 interface InvitationDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  template?: string;
 }
 
 const formSchema = insertInvitationSchema.extend({
   email: z.string().email("Invalid email address"),
 });
 
-export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) {
+const templateNames: Record<string, string> = {
+  "full-time-difc": "Full Time Employee - DIFC",
+  "contractor-difc": "Contractor - DIFC",
+  "contractor": "Contractor",
+};
+
+export function InvitationDialog({ open, onOpenChange, template }: InvitationDialogProps) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
@@ -85,7 +92,22 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
       });
       queryClient.invalidateQueries({ queryKey: ["/api/invitations"] });
       queryClient.invalidateQueries({ queryKey: ["/api/joiners"] });
-      form.reset();
+      form.reset({
+        email: "",
+        firstName: "",
+        lastName: "",
+        position: "",
+        department: "",
+        probationMonths: undefined,
+        noticeMonths: undefined,
+        salary: "",
+        equityShares: undefined,
+        vestingYears: undefined,
+        cliffYears: undefined,
+        vacationDays: undefined,
+        remoteVacationDays: undefined,
+        message: "Hey there, Welcome to Baraka. We're excited to get you onboarded. We need a little bit of information from you to get things rolling. Please fill in the questionnaire and feel free to reach out if you have any questions.",
+      });
       onOpenChange(false);
     },
     onError: (error: any) => {
@@ -107,6 +129,11 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
         <DialogHeader>
           <DialogTitle>Send Onboarding Invitation</DialogTitle>
           <DialogDescription>
+            {template && (
+              <span className="block mb-2 text-sm font-medium text-primary" data-testid="text-selected-template">
+                Template: {templateNames[template] || template}
+              </span>
+            )}
             Send an email invitation to a new joiner. They'll fill out their personal details
             via a secure link.
           </DialogDescription>
