@@ -47,6 +47,8 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
       lastName: "",
       position: "",
       department: "",
+      probationMonths: undefined,
+      noticeMonths: undefined,
       salary: "",
       equityShares: undefined,
       vestingYears: undefined,
@@ -219,6 +221,48 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
                         placeholder="Engineering"
                         {...field}
                         data-testid="input-invitation-department"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="probationMonths"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Probation Period (Months)</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="3"
+                        {...field}
+                        value={field.value ?? ""}
+                        data-testid="input-invitation-probation"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="noticeMonths"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Notice Period (Months)</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="2"
+                        {...field}
+                        value={field.value ?? ""}
+                        data-testid="input-invitation-notice"
                       />
                     </FormControl>
                     <FormMessage />

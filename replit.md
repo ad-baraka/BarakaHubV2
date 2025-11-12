@@ -6,7 +6,7 @@ An automated employee onboarding platform that streamlines the new hire process 
 ## Architecture
 
 ### Email Invitation Workflow
-1. **Admin sends invitation** - HR admin enters new joiner's email, position, department, and compensation details
+1. **Admin sends invitation** - HR admin enters new joiner's email, position, department, probation period, notice period, and compensation details
 2. **System generates unique token** - Creates a secure, one-time-use onboarding link
 3. **Mock email sent** - Currently using console logging (see Email Integration below)
 4. **New joiner completes form** - Accesses public onboarding page via unique token
@@ -24,10 +24,10 @@ An automated employee onboarding platform that streamlines the new hire process 
 
 ### Tables
 1. **invitations** - Stores email invitations with unique tokens
-   - Fields: id, email, token, position, department, salary, equityShares, vestingYears, isUsed, createdAt, usedAt
+   - Fields: id, email, token, position, department, probationMonths, noticeMonths, salary, equityShares, vestingYears, cliffYears, vacationDays, remoteVacationDays, message, isUsed, createdAt, usedAt
    
 2. **new_joiners** - Stores completed onboarding submissions
-   - Fields: id, invitationId (FK), firstName, lastName, email, phone, address, position, department, startDate, salary, equityShares, vestingYears, document statuses, createdAt
+   - Fields: id, invitationId (FK), firstName, lastName, email, phone, address, position, department, probationMonths, noticeMonths, startDate, salary, equityShares, vestingYears, cliffYears, vacationDays, remoteVacationDays, document statuses, createdAt
 
 3. **users** - Admin users (not currently implemented)
 

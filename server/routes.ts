@@ -82,6 +82,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         invitation: {
           position: invitation.position,
           department: invitation.department,
+          probationMonths: invitation.probationMonths,
+          noticeMonths: invitation.noticeMonths,
           firstName: invitation.firstName,
           lastName: invitation.lastName,
         }
@@ -123,6 +125,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         address: data.address,
         position: invitation.position,
         department: invitation.department,
+        probationMonths: invitation.probationMonths ?? null,
+        noticeMonths: invitation.noticeMonths ?? null,
         startDate: data.startDate,
         salary: invitation.salary,
         equityShares: invitation.equityShares ?? null,
