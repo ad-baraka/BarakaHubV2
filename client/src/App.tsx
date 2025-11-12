@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
+import { ThemeProvider } from "@/contexts/theme-context";
 import DashboardNew from "@/pages/dashboard-new";
 import PublicOnboarding from "@/pages/public-onboarding";
 import NewJoinerForm from "@/pages/new-joiner-form";
@@ -55,20 +56,22 @@ function AppWithSidebar({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Switch>
-          <Route path="/onboard/:token">
-            <PublicOnboarding />
-          </Route>
-          <Route>
-            <AppWithSidebar>
-              <Router />
-            </AppWithSidebar>
-          </Route>
-        </Switch>
-        <Toaster />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Switch>
+            <Route path="/onboard/:token">
+              <PublicOnboarding />
+            </Route>
+            <Route>
+              <AppWithSidebar>
+                <Router />
+              </AppWithSidebar>
+            </Route>
+          </Switch>
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }

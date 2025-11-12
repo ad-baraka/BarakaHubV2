@@ -2,9 +2,14 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Settings as SettingsIcon, Key, Building } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Settings as SettingsIcon, Key, Building, Moon, Sun } from "lucide-react";
+import { useTheme } from "@/contexts/theme-context";
 
 export default function Settings() {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+
   const handleSaveDocuSign = () => {
     console.log('Save DocuSign settings');
   };
@@ -24,6 +29,38 @@ export default function Settings() {
           Configure your onboarding system and integrations
         </p>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            {isDark ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+            Appearance
+          </CardTitle>
+          <CardDescription>
+            Customize how the application looks and feels
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div>
+                <Label htmlFor="theme-toggle" className="text-base font-medium">
+                  Dark Mode
+                </Label>
+                <p className="text-sm text-muted-foreground">
+                  {isDark ? "Currently using dark theme" : "Currently using light theme"}
+                </p>
+              </div>
+            </div>
+            <Switch
+              id="theme-toggle"
+              checked={isDark}
+              onCheckedChange={toggleTheme}
+              data-testid="switch-theme-toggle"
+            />
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
