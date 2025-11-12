@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -19,6 +19,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -52,8 +53,23 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
       cliffYears: undefined,
       vacationDays: undefined,
       remoteVacationDays: undefined,
+      message: "Hey there, Welcome to Baraka. We're excited to get you onboarded. We need a little bit of information from you to get things rolling. Please fill in the questionnaire and feel free to reach out if you have any questions.",
     },
   });
+
+  const firstName = form.watch("firstName");
+
+  useEffect(() => {
+    const currentMessage = form.getValues("message");
+    if (firstName && currentMessage) {
+      const updatedMessage = currentMessage.replace(/Hey [^,]*,/, `Hey ${firstName},`);
+      if (updatedMessage !== currentMessage) {
+        form.setValue("message", updatedMessage);
+      }
+    } else if (firstName) {
+      form.setValue("message", `Hey ${firstName}, Welcome to Baraka. We're excited to get you onboarded. We need a little bit of information from you to get things rolling. Please fill in the questionnaire and feel free to reach out if you have any questions.`);
+    }
+  }, [firstName, form]);
 
   const sendInvitation = useMutation({
     mutationFn: async (data: z.infer<typeof formSchema>) => {
@@ -96,6 +112,26 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="message"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Personal Message</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      placeholder="Personal message to the new joiner..."
+                      className="min-h-24"
+                      {...field}
+                      value={field.value ?? ""}
+                      data-testid="textarea-invitation-message"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
             <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}

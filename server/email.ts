@@ -27,7 +27,8 @@ export function generateOnboardingEmail(
   position: string,
   department: string,
   firstName: string,
-  lastName: string
+  lastName: string,
+  message?: string
 ): EmailOptions {
   const html = `
 <!DOCTYPE html>
@@ -41,18 +42,24 @@ export function generateOnboardingEmail(
     
     <!-- Header -->
     <div style="background-color: #1e40af; padding: 32px 24px; text-align: center;">
-      <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;">Welcome to Our Team!</h1>
+      <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;">Welcome to Baraka!</h1>
     </div>
     
     <!-- Body -->
     <div style="padding: 32px 24px;">
+      ${message ? `
+      <div style="background-color: #f0f9ff; border-left: 4px solid #1e40af; padding: 16px; margin: 0 0 24px 0; border-radius: 4px;">
+        <p style="color: #374151; font-size: 16px; line-height: 1.6; margin: 0; white-space: pre-line;">${message}</p>
+      </div>
+      ` : `
       <p style="color: #374151; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
         Hi <strong>${firstName} ${lastName}</strong>,
       </p>
       
       <p style="color: #374151; font-size: 16px; line-height: 1.6; margin: 0 0 16px 0;">
-        Congratulations! We're excited to have you join us as a <strong>${position}</strong> in our <strong>${department}</strong> team.
+        Welcome to Baraka! We're excited to have you join us as a <strong>${position}</strong> in our <strong>${department}</strong> team.
       </p>
+      `}
       
       <p style="color: #374151; font-size: 16px; line-height: 1.6; margin: 0 0 24px 0;">
         To complete your onboarding process, please click the button below to provide your personal information. This will allow us to prepare your offer letter and other employment documents.

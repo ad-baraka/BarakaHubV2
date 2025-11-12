@@ -29,7 +29,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         invitation.position,
         invitation.department,
         invitation.firstName,
-        invitation.lastName
+        invitation.lastName,
+        invitation.message || undefined
       );
       
       await sendEmail(emailContent);

@@ -31,6 +31,7 @@ export const invitations = pgTable("invitations", {
   cliffYears: text("cliff_years"),
   vacationDays: text("vacation_days"),
   remoteVacationDays: text("remote_vacation_days"),
+  message: text("message"),
   isUsed: boolean("is_used").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   usedAt: timestamp("used_at"),
