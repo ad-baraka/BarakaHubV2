@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { JoinerCard } from "@/components/joiner-card";
 import { InvitationDialog } from "@/components/invitation-dialog";
@@ -7,11 +6,18 @@ import { Users, FileText, CheckCircle, Clock, Send, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import type { NewJoiner, Invitation } from "@shared/schema";
+import { useInvitation } from "@/contexts/invitation-context";
 
 export default function DashboardNew() {
-  const [templateSelectorOpen, setTemplateSelectorOpen] = useState(false);
-  const [invitationDialogOpen, setInvitationDialogOpen] = useState(false);
-  const [selectedTemplate, setSelectedTemplate] = useState<string>("");
+  const {
+    templateSelectorOpen,
+    setTemplateSelectorOpen,
+    invitationDialogOpen,
+    setInvitationDialogOpen,
+    selectedTemplate,
+    setSelectedTemplate,
+    openTemplateSelector,
+  } = useInvitation();
 
   const { data: joiners = [], isLoading } = useQuery<NewJoiner[]>({
     queryKey: ["/api/joiners"],
@@ -36,10 +42,6 @@ export default function DashboardNew() {
     console.log('Send documents for joiner:', id);
   };
 
-  const handleOpenTemplateSelector = () => {
-    setTemplateSelectorOpen(true);
-  };
-
   const handleSelectTemplate = (template: string) => {
     setSelectedTemplate(template);
     setInvitationDialogOpen(true);
@@ -62,7 +64,7 @@ export default function DashboardNew() {
           </p>
         </div>
         <Button 
-          onClick={handleOpenTemplateSelector}
+          onClick={openTemplateSelector}
           data-testid="button-send-invitation"
           className="border-2 border-white"
         >
@@ -129,7 +131,7 @@ export default function DashboardNew() {
               <p className="text-muted-foreground mb-4">
                 Send your first invitation to get started
               </p>
-              <Button onClick={handleOpenTemplateSelector} className="border-2 border-white" data-testid="button-send-invitation-invitations">
+              <Button onClick={openTemplateSelector} className="border-2 border-white" data-testid="button-send-invitation-invitations">
                 <Send className="w-4 h-4 mr-2" />
                 Send Invitation
               </Button>
@@ -182,7 +184,7 @@ export default function DashboardNew() {
               <p className="text-muted-foreground mb-4">
                 Send your first invitation to get started
               </p>
-              <Button onClick={handleOpenTemplateSelector} className="border-2 border-white" data-testid="button-send-invitation-joiners">
+              <Button onClick={openTemplateSelector} className="border-2 border-white" data-testid="button-send-invitation-joiners">
                 <Send className="w-4 h-4 mr-2" />
                 Send Invitation
               </Button>

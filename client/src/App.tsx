@@ -6,9 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { ThemeProvider } from "@/contexts/theme-context";
+import { InvitationProvider } from "@/contexts/invitation-context";
 import DashboardNew from "@/pages/dashboard-new";
 import PublicOnboarding from "@/pages/public-onboarding";
-import NewJoinerForm from "@/pages/new-joiner-form";
 import Documents from "@/pages/documents";
 import Settings from "@/pages/settings";
 import NotFound from "@/pages/not-found";
@@ -18,7 +18,6 @@ function Router() {
     <Switch>
       <Route path="/" component={DashboardNew} />
       <Route path="/onboard/:token" component={PublicOnboarding} />
-      <Route path="/new-joiner" component={NewJoinerForm} />
       <Route path="/documents" component={Documents} />
       <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
@@ -59,17 +58,19 @@ export default function App() {
     <ThemeProvider>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <Switch>
-            <Route path="/onboard/:token">
-              <PublicOnboarding />
-            </Route>
-            <Route>
-              <AppWithSidebar>
-                <Router />
-              </AppWithSidebar>
-            </Route>
-          </Switch>
-          <Toaster />
+          <InvitationProvider>
+            <Switch>
+              <Route path="/onboard/:token">
+                <PublicOnboarding />
+              </Route>
+              <Route>
+                <AppWithSidebar>
+                  <Router />
+                </AppWithSidebar>
+              </Route>
+            </Switch>
+            <Toaster />
+          </InvitationProvider>
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>
