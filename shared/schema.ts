@@ -101,3 +101,25 @@ export const publicOnboardingSchema = z.object({
 });
 
 export type PublicOnboardingFormData = z.infer<typeof publicOnboardingSchema>;
+
+// Document templates for each employment type
+export const documentTemplates = pgTable("document_templates", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  templateType: text("template_type").notNull(), // full-time-difc, contractor-difc, contractor, contractor-marketing
+  documentType: text("document_type").notNull(), // offer-letter, employment-contract, esop-agreement
+  googleDocsLink: text("google_docs_link"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const insertDocumentTemplateSchema = createInsertSchema(documentTemplates).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export const updateDocumentTemplateSchema = insertDocumentTemplateSchema.partial();
+
+export type InsertDocumentTemplate = z.infer<typeof insertDocumentTemplateSchema>;
+export type UpdateDocumentTemplate = z.infer<typeof updateDocumentTemplateSchema>;
+export type DocumentTemplate = typeof documentTemplates.$inferSelect;

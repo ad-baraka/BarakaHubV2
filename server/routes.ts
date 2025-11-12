@@ -4,7 +4,9 @@ import { storage } from "./storage";
 import { 
   insertInvitationSchema, 
   publicOnboardingSchema,
-  type PublicOnboardingFormData 
+  type PublicOnboardingFormData,
+  insertDocumentTemplateSchema,
+  updateDocumentTemplateSchema,
 } from "@shared/schema";
 import { sendEmail, generateOnboardingEmail } from "./email";
 
@@ -183,6 +185,93 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true, message: "Document status updated" });
     } catch (error: any) {
       res.status(500).json({ message: error.message });
+    }
+  });
+
+  // Document template routes
+  
+  // Get all document templates
+  app.get("/api/document-templates", async (req, res) => {
+    try {
+      const templates = await storage.getAllDocumentTemplates();
+      res.json(templates);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
+  // Get document templates by template type
+  app.get("/api/document-templates/:templateType", async (req, res) => {
+    try {
+      const { templateType } = req.params;
+      const templates = await storage.getDocumentTemplatesByType(templateType);
+      res.json(templates);
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
+  // Create or update a document template
+  app.post("/api/document-templates", async (req, res) => {
+    try {
+      const data = insertDocumentTemplateSchema.parse(req.body);
+      
+      // Check if template already exists
+      const existing = await storage.getDocumentTemplate(
+        data.templateType,
+        data.documentType
+      );
+      
+      if (existing) {
+        // Update existing template
+        const updated = await storage.updateDocumentTemplate(existing.id, data);
+        return res.json({ 
+          success: true, 
+          template: updated,
+          message: "Document template updated successfully"
+        });
+      } else {
+        // Create new template
+        const template = await storage.createDocumentTemplate(data);
+        return res.json({ 
+          success: true, 
+          template,
+          message: "Document template created successfully"
+        });
+      }
+    } catch (error: any) {
+      res.status(400).json({ 
+        success: false, 
+        message: error.message || "Failed to save document template" 
+      });
+    }
+  });
+
+  // Update a document template by ID
+  app.patch("/api/document-templates/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const data = updateDocumentTemplateSchema.parse(req.body);
+      
+      const updated = await storage.updateDocumentTemplate(id, data);
+      
+      if (!updated) {
+        return res.status(404).json({ 
+          success: false, 
+          message: "Document template not found" 
+        });
+      }
+      
+      res.json({ 
+        success: true, 
+        template: updated,
+        message: "Document template updated successfully"
+      });
+    } catch (error: any) {
+      res.status(400).json({ 
+        success: false, 
+        message: error.message || "Failed to update document template" 
+      });
     }
   });
 

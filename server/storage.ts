@@ -5,6 +5,9 @@ import {
   type InsertInvitation,
   type NewJoiner,
   type InsertNewJoiner,
+  type DocumentTemplate,
+  type InsertDocumentTemplate,
+  type UpdateDocumentTemplate,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -28,17 +31,26 @@ export interface IStorage {
     docType: 'offer' | 'contract' | 'esop', 
     status: string
   ): Promise<void>;
+
+  // Document template methods
+  createDocumentTemplate(template: InsertDocumentTemplate): Promise<DocumentTemplate>;
+  updateDocumentTemplate(id: string, template: UpdateDocumentTemplate): Promise<DocumentTemplate | undefined>;
+  getDocumentTemplatesByType(templateType: string): Promise<DocumentTemplate[]>;
+  getAllDocumentTemplates(): Promise<DocumentTemplate[]>;
+  getDocumentTemplate(templateType: string, documentType: string): Promise<DocumentTemplate | undefined>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private invitations: Map<string, Invitation>;
   private newJoiners: Map<string, NewJoiner>;
+  private documentTemplates: Map<string, DocumentTemplate>;
 
   constructor() {
     this.users = new Map();
     this.invitations = new Map();
     this.newJoiners = new Map();
+    this.documentTemplates = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -65,6 +77,10 @@ export class MemStorage implements IStorage {
       ...insertInvitation,
       id,
       token,
+      message: insertInvitation.message ?? null,
+      probationMonths: insertInvitation.probationMonths ?? null,
+      noticeMonths: insertInvitation.noticeMonths ?? null,
+      startDate: insertInvitation.startDate ?? null,
       equityShares: insertInvitation.equityShares ?? null,
       vestingYears: insertInvitation.vestingYears ?? null,
       cliffYears: insertInvitation.cliffYears ?? null,
@@ -101,6 +117,8 @@ export class MemStorage implements IStorage {
       ...insertJoiner,
       id,
       invitationId: insertJoiner.invitationId ?? null,
+      probationMonths: insertJoiner.probationMonths ?? null,
+      noticeMonths: insertJoiner.noticeMonths ?? null,
       equityShares: insertJoiner.equityShares ?? null,
       vestingYears: insertJoiner.vestingYears ?? null,
       cliffYears: insertJoiner.cliffYears ?? null,
@@ -140,6 +158,49 @@ export class MemStorage implements IStorage {
       }
       this.newJoiners.set(id, joiner);
     }
+  }
+
+  async createDocumentTemplate(insertTemplate: InsertDocumentTemplate): Promise<DocumentTemplate> {
+    const id = randomUUID();
+    const template: DocumentTemplate = {
+      ...insertTemplate,
+      id,
+      googleDocsLink: insertTemplate.googleDocsLink ?? null,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    const key = `${insertTemplate.templateType}-${insertTemplate.documentType}`;
+    this.documentTemplates.set(key, template);
+    return template;
+  }
+
+  async updateDocumentTemplate(id: string, updateTemplate: UpdateDocumentTemplate): Promise<DocumentTemplate | undefined> {
+    const template = Array.from(this.documentTemplates.values()).find(t => t.id === id);
+    if (template) {
+      const updated: DocumentTemplate = {
+        ...template,
+        ...updateTemplate,
+        updatedAt: new Date(),
+      };
+      const key = `${updated.templateType}-${updated.documentType}`;
+      this.documentTemplates.set(key, updated);
+      return updated;
+    }
+    return undefined;
+  }
+
+  async getDocumentTemplatesByType(templateType: string): Promise<DocumentTemplate[]> {
+    return Array.from(this.documentTemplates.values())
+      .filter(t => t.templateType === templateType);
+  }
+
+  async getAllDocumentTemplates(): Promise<DocumentTemplate[]> {
+    return Array.from(this.documentTemplates.values());
+  }
+
+  async getDocumentTemplate(templateType: string, documentType: string): Promise<DocumentTemplate | undefined> {
+    const key = `${templateType}-${documentType}`;
+    return this.documentTemplates.get(key);
   }
 }
 
