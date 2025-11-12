@@ -6,13 +6,21 @@ An automated employee onboarding platform that streamlines the new hire process 
 ## Architecture
 
 ### Email Invitation Workflow
-1. **Admin selects template** - Choose from four templates: Full Time Employee - DIFC, Contractor - DIFC, Contractor, or Contractor - Marketing
+1. **Admin selects template** - Choose from four templates via sidebar or dashboard button:
+   - Full Time Employee - DIFC
+   - Contractor - DIFC
+   - Contractor
+   - Contractor - Marketing
 2. **Admin sends invitation** - HR admin enters new joiner's email, position, department, probation period, notice period, start date, and compensation details
 3. **System generates unique token** - Creates a secure, one-time-use onboarding link
 4. **Mock email sent** - Currently using console logging (see Email Integration below)
 5. **New joiner completes form** - Accesses public onboarding page via unique token
 6. **Data auto-populates** - Information appears in admin dashboard
 7. **Documents generated** - Admin can create and send offer letter, contract, and ESOP agreement
+
+### Template Selection Methods
+- **Sidebar shortcuts** - Click on a specific template under "Send Invitation" to directly open invitation dialog
+- **Dashboard button** - Click "Send Invitation" button to open template selector, then choose template
 
 ### Tech Stack
 - **Frontend**: React, Tailwind CSS, Shadcn UI, Wouter (routing), TanStack Query
@@ -139,15 +147,21 @@ The application uses in-memory storage by default. To use PostgreSQL:
 ### Sidebar Organization
 - **Human Resources** (collapsible main section)
   - New Joiner Dashboard (/) - Overview with statistics
-  - Add New Joiner (/new-joiner) - Send invitation form
+  - **Send Invitation** (collapsible sub-section)
+    - Full Time Employee - DIFC - Opens invitation dialog for full-time DIFC employees
+    - Contractor - DIFC - Opens invitation dialog for DIFC contractors
+    - Contractor - Opens invitation dialog for standard contractors
+    - Contractor - Marketing - Opens invitation dialog for marketing contractors
   - Onboarding Documents (/documents) - Document management
 - **Settings** (footer) - Application settings including theme toggle
 
 ### Key Features
 - Collapsible Human Resources section (open by default)
+- Nested collapsible Send Invitation section with template shortcuts
 - Settings positioned at bottom of sidebar
 - Active route highlighting
 - Smooth expand/collapse animations with rotating chevron icon
+- Template buttons in sidebar directly open invitation dialog with pre-selected template
 
 ## Project Structure
 ```

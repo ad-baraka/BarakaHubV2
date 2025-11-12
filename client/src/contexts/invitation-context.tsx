@@ -20,10 +20,13 @@ export function InvitationProvider({ children }: { children: ReactNode }) {
   const [selectedTemplate, setSelectedTemplate] = useState<string>("");
 
   const openTemplateSelector = () => {
+    setInvitationDialogOpen(false);
+    setSelectedTemplate("");
     setTemplateSelectorOpen(true);
   };
 
   const openInvitationWith = (template: string) => {
+    setTemplateSelectorOpen(false);
     setSelectedTemplate(template);
     setInvitationDialogOpen(true);
   };
