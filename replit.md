@@ -172,3 +172,4 @@ shared/
 - Mock email content is logged to server console
 - Invitation tokens are single-use and invalidated after form submission
 - Theme preference persists across sessions via localStorage
+- Send Invitation dialog is sized at 480px width with 85vh max-height and vertical scrolling for better browser fit

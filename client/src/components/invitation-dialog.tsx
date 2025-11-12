@@ -101,7 +101,7 @@ export function InvitationDialog({ open, onOpenChange }: InvitationDialogProps) 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px]" data-testid="dialog-invitation">
+      <DialogContent className="sm:max-w-[480px] max-h-[85vh] overflow-y-auto" data-testid="dialog-invitation">
         <DialogHeader>
           <DialogTitle>Send Onboarding Invitation</DialogTitle>
           <DialogDescription>
