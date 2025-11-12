@@ -7,7 +7,7 @@ An automated employee onboarding platform that streamlines the new hire process 
 
 ### Email Invitation Workflow
 1. **Admin selects template** - Choose from three templates: Full Time Employee - DIFC, Contractor - DIFC, or Contractor
-2. **Admin sends invitation** - HR admin enters new joiner's email, position, department, probation period, notice period, and compensation details
+2. **Admin sends invitation** - HR admin enters new joiner's email, position, department, probation period, notice period, start date, and compensation details
 3. **System generates unique token** - Creates a secure, one-time-use onboarding link
 4. **Mock email sent** - Currently using console logging (see Email Integration below)
 5. **New joiner completes form** - Accesses public onboarding page via unique token
@@ -25,7 +25,7 @@ An automated employee onboarding platform that streamlines the new hire process 
 
 ### Tables
 1. **invitations** - Stores email invitations with unique tokens
-   - Fields: id, email, token, position, department, probationMonths, noticeMonths, salary, equityShares, vestingYears, cliffYears, vacationDays, remoteVacationDays, message, isUsed, createdAt, usedAt
+   - Fields: id, email, firstName, lastName, token, position, department, probationMonths, noticeMonths, startDate, salary, equityShares, vestingYears, cliffYears, vacationDays, remoteVacationDays, message, isUsed, createdAt, usedAt
    
 2. **new_joiners** - Stores completed onboarding submissions
    - Fields: id, invitationId (FK), firstName, lastName, email, phone, address, position, department, probationMonths, noticeMonths, startDate, salary, equityShares, vestingYears, cliffYears, vacationDays, remoteVacationDays, document statuses, createdAt
