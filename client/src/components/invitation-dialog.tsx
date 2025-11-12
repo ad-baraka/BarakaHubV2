@@ -33,6 +33,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { insertInvitationSchema } from "@shared/schema";
 import { Send, CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getTemplate, getTemplateDisplayName } from "@shared/templates";
 
 interface InvitationDialogProps {
   open: boolean;
@@ -43,13 +44,6 @@ interface InvitationDialogProps {
 const formSchema = insertInvitationSchema.extend({
   email: z.string().email("Invalid email address"),
 });
-
-const templateNames: Record<string, string> = {
-  "full-time-difc": "Full Time Employee - DIFC",
-  "contractor-difc": "Contractor - DIFC",
-  "contractor": "Contractor",
-  "contractor-marketing": "Contractor - Marketing",
-};
 
 export function InvitationDialog({ open, onOpenChange, template }: InvitationDialogProps) {
   const { toast } = useToast();
@@ -91,7 +85,8 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
     }
   }, [firstName, form]);
 
-  const isFullTimeDifc = template === "full-time-difc";
+  const templateMetadata = template ? getTemplate(template) : undefined;
+  const isFullTimeDifc = templateMetadata?.showSalaryBreakdown || false;
   
   const calculateSalaryBreakdown = (totalSalary: string) => {
     const total = parseFloat(totalSalary) || 0;
@@ -156,7 +151,7 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
           <DialogDescription>
             {template && (
               <span className="block mb-2 text-sm font-medium text-primary" data-testid="text-selected-template">
-                Template: {templateNames[template] || template}
+                Template: {templateMetadata?.displayName || getTemplateDisplayName(template)}
               </span>
             )}
             Send an email invitation to a new joiner. They'll fill out their personal details
@@ -372,7 +367,7 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
                   name="salary"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Total Annual Salary (AED) *</FormLabel>
+                      <FormLabel>Total Annual Salary ({templateMetadata?.currency || "USD"}) *</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -390,19 +385,19 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
                   <div className="grid grid-cols-2 gap-2">
                     <label className="text-sm text-muted-foreground">Basic Salary (60%)</label>
                     <div className="text-sm font-medium" data-testid="text-basic-salary">
-                      AED {salaryBreakdown.basic}
+                      {templateMetadata?.currency || "USD"} {salaryBreakdown.basic}
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="text-sm text-muted-foreground">Housing Allowance (30%)</label>
                     <div className="text-sm font-medium" data-testid="text-housing-allowance">
-                      AED {salaryBreakdown.housing}
+                      {templateMetadata?.currency || "USD"} {salaryBreakdown.housing}
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <label className="text-sm text-muted-foreground">Transport Allowance (10%)</label>
                     <div className="text-sm font-medium" data-testid="text-transport-allowance">
-                      AED {salaryBreakdown.transport}
+                      {templateMetadata?.currency || "USD"} {salaryBreakdown.transport}
                     </div>
                   </div>
                 </div>
@@ -413,7 +408,7 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
                 name="salary"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Annual Salary (USD) *</FormLabel>
+                    <FormLabel>Annual Salary ({templateMetadata?.currency || "USD"}) *</FormLabel>
                     <FormControl>
                       <Input
                         type="number"

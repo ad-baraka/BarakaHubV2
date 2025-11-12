@@ -7,6 +7,8 @@ import {
 } from "@/components/ui/dialog";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Briefcase, Users } from "lucide-react";
+import { TEMPLATES } from "@shared/templates";
+import type { LucideIcon } from "lucide-react";
 
 interface TemplateSelectorProps {
   open: boolean;
@@ -14,32 +16,25 @@ interface TemplateSelectorProps {
   onSelectTemplate: (template: string) => void;
 }
 
-const templates = [
-  {
-    id: "full-time-difc",
-    name: "Full Time Employee - DIFC",
-    description: "Standard full-time employment contract for DIFC employees",
-    icon: Users,
-  },
-  {
-    id: "contractor-difc",
-    name: "Contractor - DIFC",
-    description: "Independent contractor agreement for DIFC-based contractors",
-    icon: Briefcase,
-  },
-  {
-    id: "contractor",
-    name: "Contractor",
-    description: "Standard independent contractor agreement",
-    icon: FileText,
-  },
-  {
-    id: "contractor-marketing",
-    name: "Contractor - Marketing",
-    description: "Independent contractor agreement for marketing contractors",
-    icon: Briefcase,
-  },
-];
+const templateIcons: Record<string, LucideIcon> = {
+  "full-time-difc": Users,
+  "contractor-difc": Briefcase,
+  "contractor": FileText,
+  "contractor-marketing": Briefcase,
+};
+
+const templateDescriptions: Record<string, string> = {
+  "full-time-difc": "Standard full-time employment contract for DIFC employees",
+  "contractor-difc": "Independent contractor agreement for DIFC-based contractors",
+  "contractor": "Standard independent contractor agreement",
+  "contractor-marketing": "Independent contractor agreement for marketing contractors",
+};
+
+const templates = Object.values(TEMPLATES).map((template) => ({
+  ...template,
+  icon: templateIcons[template.id] || FileText,
+  description: templateDescriptions[template.id] || "",
+}));
 
 export function TemplateSelector({ open, onOpenChange, onSelectTemplate }: TemplateSelectorProps) {
   const handleSelectTemplate = (templateId: string) => {
@@ -72,7 +67,7 @@ export function TemplateSelector({ open, onOpenChange, onSelectTemplate }: Templ
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="flex-1">
-                    <CardTitle className="text-base">{template.name}</CardTitle>
+                    <CardTitle className="text-base">{template.displayName}</CardTitle>
                     <CardDescription className="mt-1.5">
                       {template.description}
                     </CardDescription>

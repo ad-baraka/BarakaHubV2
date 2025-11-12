@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useInvitation } from "@/contexts/invitation-context";
+import { TEMPLATES } from "@shared/templates";
 
 const hrMenuItems = [
   {
@@ -31,12 +32,7 @@ const hrMenuItems = [
   },
 ];
 
-const templates = [
-  { name: "Full Time Employee - DIFC", testId: "full-time-employee-difc" },
-  { name: "Contractor - DIFC", testId: "contractor-difc" },
-  { name: "Contractor", testId: "contractor" },
-  { name: "Contractor - Marketing", testId: "contractor-marketing" },
-];
+const templateList = Object.values(TEMPLATES);
 
 export function AppSidebar() {
   const [location] = useLocation();
@@ -84,13 +80,13 @@ export function AppSidebar() {
                           </CollapsibleTrigger>
                           <CollapsibleContent>
                             <SidebarMenuSub>
-                              {templates.map((template) => (
-                                <SidebarMenuSubItem key={template.name}>
+                              {templateList.map((template) => (
+                                <SidebarMenuSubItem key={template.id}>
                                   <SidebarMenuSubButton
-                                    onClick={() => openInvitationWith(template.name)}
-                                    data-testid={`button-template-${template.testId}`}
+                                    onClick={() => openInvitationWith(template.id)}
+                                    data-testid={`button-template-${template.id}`}
                                   >
-                                    <span className="text-sm">{template.name}</span>
+                                    <span className="text-sm">{template.displayName}</span>
                                   </SidebarMenuSubButton>
                                 </SidebarMenuSubItem>
                               ))}
