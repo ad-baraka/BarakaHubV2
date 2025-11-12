@@ -90,20 +90,55 @@ An automated employee onboarding platform that streamlines the new hire process 
    }
    ```
 
-## DocuSign Integration (Planned)
+## Document Template Management
 
-**Required Environment Variables**:
-- `DOCUSIGN_INTEGRATION_KEY`
-- `DOCUSIGN_USER_ID`
-- `DOCUSIGN_ACCOUNT_ID`
-- `DOCUSIGN_PRIVATE_KEY`
+The system now includes a document template management interface in the Documents section where administrators can configure Google Docs template links for each employment type.
 
-**Setup Steps**:
-1. Create DocuSign developer account at https://developers.docusign.com
-2. Generate RSA key pair in Apps & Keys
-3. Grant consent via OAuth flow
-4. Install SDK: `npm install docusign-esign`
-5. Implement JWT authentication in `server/docusign.ts`
+### Current Implementation
+- **4 Template Sections**: Full Time Employee - DIFC, Contractor - DIFC, Contractor, Contractor - Marketing
+- **Document Types per Template**:
+  - Full Time Employee - DIFC: Offer Letter, Employment Contract, ESOP Agreement
+  - Contractors (all types): Offer Letter, Contractor Agreement
+- **Storage**: Google Docs template links are stored in the database (`document_templates` table)
+- **UI**: Collapsible sections for each template type with input fields for Google Docs links
+
+### Integration Status
+
+**Google Docs Integration**: Not currently set up
+- User dismissed the Replit Google Docs connector
+- Template links are stored as plain URLs
+- To implement Google Docs API integration in the future:
+  1. Set up Google Cloud Project
+  2. Enable Google Docs API
+  3. Create OAuth 2.0 credentials
+  4. Store credentials as secrets: `GOOGLE_DOCS_CLIENT_ID`, `GOOGLE_DOCS_CLIENT_SECRET`
+  5. Implement document generation logic using Google Docs API
+
+**Gmail Integration**: Not currently set up
+- User needs to set up Gmail connector or provide SMTP credentials
+- Currently using mock email service (console logging)
+- See "Email Integration" section for setup instructions
+
+**DocuSign Integration**: No Replit connector available
+- Manual integration required
+- **Required Environment Variables**:
+  - `DOCUSIGN_INTEGRATION_KEY`
+  - `DOCUSIGN_USER_ID`
+  - `DOCUSIGN_ACCOUNT_ID`
+  - `DOCUSIGN_PRIVATE_KEY`
+- **Setup Steps**:
+  1. Create DocuSign developer account at https://developers.docusign.com
+  2. Generate RSA key pair in Apps & Keys
+  3. Grant consent via OAuth flow
+  4. Install SDK: `npm install docusign-esign`
+  5. Implement JWT authentication in `server/docusign.ts`
+
+### Future Implementation
+To complete the document workflow:
+1. **Document Generation**: Use Google Docs API to copy templates and populate with joiner data
+2. **PDF Conversion**: Convert populated Google Docs to PDF
+3. **DocuSign Integration**: Send PDFs via DocuSign for signature
+4. **Email Notification**: Use Gmail to send signing requests to joiners
 
 ## Development
 

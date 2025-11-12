@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,13 @@ function DocumentTemplateLink({
   const [link, setLink] = useState(existingLink || "");
   const { toast } = useToast();
 
+  // Sync local state when existingLink prop changes
+  useEffect(() => {
+    if (existingLink) {
+      setLink(existingLink);
+    }
+  }, [existingLink]);
+
   const saveTemplate = useMutation({
     mutationFn: async (googleDocsLink: string) => {
       return apiRequest("POST", "/api/document-templates", {
@@ -48,7 +55,9 @@ function DocumentTemplateLink({
         title: "Template saved",
         description: `${documentName} template link has been saved successfully.`,
       });
+      // Invalidate both global and per-template queries
       queryClient.invalidateQueries({ queryKey: ["/api/document-templates"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/document-templates", templateType] });
     },
     onError: (error: any) => {
       toast({
