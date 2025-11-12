@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { format } from "date-fns";
 import {
   Dialog,
   DialogContent,
@@ -20,11 +21,18 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { insertInvitationSchema } from "@shared/schema";
-import { Send } from "lucide-react";
+import { Send, CalendarIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface InvitationDialogProps {
   open: boolean;
@@ -56,6 +64,7 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
       department: "",
       probationMonths: undefined,
       noticeMonths: undefined,
+      startDate: undefined,
       salary: "",
       equityShares: undefined,
       vestingYears: undefined,
@@ -100,6 +109,7 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
         department: "",
         probationMonths: undefined,
         noticeMonths: undefined,
+        startDate: undefined,
         salary: "",
         equityShares: undefined,
         vestingYears: undefined,
@@ -297,6 +307,48 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
                 )}
               />
             </div>
+
+            <FormField
+              control={form.control}
+              name="startDate"
+              render={({ field }) => (
+                <FormItem className="flex flex-col">
+                  <FormLabel>Start Date</FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "w-full pl-3 text-left font-normal",
+                            !field.value && "text-muted-foreground"
+                          )}
+                          data-testid="button-invitation-start-date"
+                        >
+                          {field.value ? (
+                            format(new Date(field.value), "PPP")
+                          ) : (
+                            <span>Pick a date</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value ? new Date(field.value) : undefined}
+                        onSelect={(date) => {
+                          field.onChange(date ? format(date, "yyyy-MM-dd") : undefined);
+                        }}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
             <FormField
               control={form.control}

@@ -27,6 +27,7 @@ export const invitations = pgTable("invitations", {
   department: text("department").notNull(),
   probationMonths: text("probation_months"),
   noticeMonths: text("notice_months"),
+  startDate: date("start_date"),
   salary: decimal("salary", { precision: 10, scale: 2 }).notNull(),
   equityShares: text("equity_shares"),
   vestingYears: text("vesting_years"),
