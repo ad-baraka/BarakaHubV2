@@ -178,9 +178,17 @@ shared/
 
 ### Available Templates
 1. **Full Time Employee - DIFC** - Standard full-time employment contract for DIFC employees
+   - Currency: AED (Arab Emirates Dirham)
+   - Automatic salary breakdown:
+     - Basic Salary (60%)
+     - Housing Allowance (30%)
+     - Transport Allowance (10%)
 2. **Contractor - DIFC** - Independent contractor agreement for DIFC-based contractors
+   - Currency: USD
 3. **Contractor** - Standard independent contractor agreement
+   - Currency: USD
 4. **Contractor - Marketing** - Independent contractor agreement for marketing contractors
+   - Currency: USD
 
 ### Implementation Details
 - Template selection is the first step in the invitation workflow
@@ -188,6 +196,11 @@ shared/
 - Selected template is displayed in the invitation dialog
 - Template choice is currently UI-only and not persisted to database
 - Template selection state is cleared when invitation dialog closes
+- **Full Time Employee - DIFC** template displays conditional salary breakdown:
+  - Input field labeled "Total Annual Salary (AED)"
+  - Real-time calculation of salary components
+  - Breakdown displayed with visual border grouping
+- Other templates show simple "Annual Salary (USD)" field
 
 ## Notes
 - The `/onboard/:token` route is public (no sidebar/auth)
