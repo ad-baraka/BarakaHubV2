@@ -128,12 +128,29 @@ The application uses in-memory storage by default. To use PostgreSQL:
 - Create employee dashboard for viewing documents
 - Add document storage and retrieval
 
+## Navigation Structure
+
+### Sidebar Organization
+- **Human Resources** (collapsible main section)
+  - New Joiner Dashboard (/) - Overview with statistics
+  - Add New Joiner (/new-joiner) - Send invitation form
+  - Documents (/documents) - Document management
+- **Settings** (footer) - Application settings including theme toggle
+
+### Key Features
+- Collapsible Human Resources section (open by default)
+- Settings positioned at bottom of sidebar
+- Active route highlighting
+- Smooth expand/collapse animations with rotating chevron icon
+
 ## Project Structure
 ```
 client/
   src/
     components/       # Reusable UI components
+      app-sidebar.tsx # Main sidebar with HR section and collapsible menu
     pages/           # Page components
+    contexts/        # React contexts (theme)
     lib/             # Utilities and config
 server/
   routes.ts         # API routes
@@ -143,8 +160,15 @@ shared/
   schema.ts         # Database schema and types
 ```
 
+## Design System
+- **Theme**: Dark mode by default with dark gray background (10% lightness)
+- **Light Mode**: Available via Settings toggle, persisted to localStorage
+- **Colors**: Uses HSL color system with semantic tokens for backgrounds, cards, and accents
+- **Components**: Shadcn UI components with Tailwind CSS styling
+
 ## Notes
 - The `/onboard/:token` route is public (no sidebar/auth)
 - All other routes require the sidebar layout
 - Mock email content is logged to server console
 - Invitation tokens are single-use and invalidated after form submission
+- Theme preference persists across sessions via localStorage
