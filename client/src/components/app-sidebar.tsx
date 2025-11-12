@@ -1,4 +1,4 @@
-import { FileText, Home, Settings, Briefcase, ChevronRight, Send } from "lucide-react";
+import { FileText, Home, Settings, Briefcase, ChevronRight, UserPlus } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 import {
@@ -57,9 +57,9 @@ export function AppSidebar() {
                       <Collapsible open={isSendInvitationOpen} onOpenChange={setIsSendInvitationOpen} className="group/send-invitation">
                         <SidebarMenuSubItem>
                           <CollapsibleTrigger asChild>
-                            <SidebarMenuSubButton data-testid="button-send-invitation">
-                              <Send />
-                              <span>Send Invitation</span>
+                            <SidebarMenuSubButton data-testid="button-add-new-joiner">
+                              <UserPlus />
+                              <span>Add New Joiner</span>
                               <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/send-invitation:rotate-90" />
                             </SidebarMenuSubButton>
                           </CollapsibleTrigger>
