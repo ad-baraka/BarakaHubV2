@@ -6,12 +6,13 @@ An automated employee onboarding platform that streamlines the new hire process 
 ## Architecture
 
 ### Email Invitation Workflow
-1. **Admin sends invitation** - HR admin enters new joiner's email, position, department, probation period, notice period, and compensation details
-2. **System generates unique token** - Creates a secure, one-time-use onboarding link
-3. **Mock email sent** - Currently using console logging (see Email Integration below)
-4. **New joiner completes form** - Accesses public onboarding page via unique token
-5. **Data auto-populates** - Information appears in admin dashboard
-6. **Documents generated** - Admin can create and send offer letter, contract, and ESOP agreement
+1. **Admin selects template** - Choose from three templates: Full Time Employee - DIFC, Contractor - DIFC, or Contractor
+2. **Admin sends invitation** - HR admin enters new joiner's email, position, department, probation period, notice period, and compensation details
+3. **System generates unique token** - Creates a secure, one-time-use onboarding link
+4. **Mock email sent** - Currently using console logging (see Email Integration below)
+5. **New joiner completes form** - Accesses public onboarding page via unique token
+6. **Data auto-populates** - Information appears in admin dashboard
+7. **Documents generated** - Admin can create and send offer letter, contract, and ESOP agreement
 
 ### Tech Stack
 - **Frontend**: React, Tailwind CSS, Shadcn UI, Wouter (routing), TanStack Query
@@ -111,12 +112,16 @@ The application uses in-memory storage by default. To use PostgreSQL:
 
 ### Testing the Invitation Flow
 1. Click "Send Invitation" on dashboard
-2. Fill in new joiner details
-3. Check console logs for "mock email" output
-4. Copy the onboarding link from logs
-5. Open link in new tab/browser
-6. Complete the form
-7. Verify data appears in dashboard
+2. Select a template from the template selector dialog:
+   - Full Time Employee - DIFC
+   - Contractor - DIFC
+   - Contractor
+3. Fill in new joiner details (template is displayed in dialog)
+4. Check console logs for "mock email" output
+5. Copy the onboarding link from logs
+6. Open link in new tab/browser
+7. Complete the form
+8. Verify data appears in dashboard
 
 ## Future Enhancements
 - Add real email service integration
@@ -148,7 +153,9 @@ The application uses in-memory storage by default. To use PostgreSQL:
 client/
   src/
     components/       # Reusable UI components
-      app-sidebar.tsx # Main sidebar with HR section and collapsible menu
+      app-sidebar.tsx        # Main sidebar with HR section and collapsible menu
+      template-selector.tsx  # Template selection dialog for invitations
+      invitation-dialog.tsx  # Send invitation form
     pages/           # Page components
     contexts/        # React contexts (theme)
     lib/             # Utilities and config
@@ -166,6 +173,20 @@ shared/
 - **Colors**: Uses HSL color system with semantic tokens for backgrounds, cards, and accents
 - **Components**: Shadcn UI components with Tailwind CSS styling
 
+## Template System
+
+### Available Templates
+1. **Full Time Employee - DIFC** - Standard full-time employment contract for DIFC employees
+2. **Contractor - DIFC** - Independent contractor agreement for DIFC-based contractors
+3. **Contractor** - Standard independent contractor agreement
+
+### Implementation Details
+- Template selection is the first step in the invitation workflow
+- Template selector appears when clicking "Send Invitation" button
+- Selected template is displayed in the invitation dialog
+- Template choice is currently UI-only and not persisted to database
+- Template selection state is cleared when invitation dialog closes
+
 ## Notes
 - The `/onboard/:token` route is public (no sidebar/auth)
 - All other routes require the sidebar layout
@@ -173,3 +194,4 @@ shared/
 - Invitation tokens are single-use and invalidated after form submission
 - Theme preference persists across sessions via localStorage
 - Send Invitation dialog is sized at 480px width with 85vh max-height and vertical scrolling for better browser fit
+- Template selector uses unique data-testid attributes for test automation
