@@ -134,7 +134,7 @@ The application uses in-memory storage by default. To use PostgreSQL:
 - **Human Resources** (collapsible main section)
   - New Joiner Dashboard (/) - Overview with statistics
   - Add New Joiner (/new-joiner) - Send invitation form
-  - Documents (/documents) - Document management
+  - Onboarding Documents (/documents) - Document management
 - **Settings** (footer) - Application settings including theme toggle
 
 ### Key Features

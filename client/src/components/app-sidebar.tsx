@@ -29,7 +29,7 @@ const hrMenuItems = [
     icon: Users,
   },
   {
-    title: "Documents",
+    title: "Onboarding Documents",
     url: "/documents",
     icon: FileText,
   },
