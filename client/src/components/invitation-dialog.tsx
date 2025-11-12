@@ -77,6 +77,7 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
   });
 
   const firstName = form.watch("firstName");
+  const salary = form.watch("salary");
 
   useEffect(() => {
     const currentMessage = form.getValues("message");
@@ -89,6 +90,19 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
       form.setValue("message", `Hey ${firstName}, Welcome to Baraka. We're excited to get you onboarded. We need a little bit of information from you to get things rolling. Please fill in the questionnaire and feel free to reach out if you have any questions.`);
     }
   }, [firstName, form]);
+
+  const isFullTimeDifc = template === "full-time-difc";
+  
+  const calculateSalaryBreakdown = (totalSalary: string) => {
+    const total = parseFloat(totalSalary) || 0;
+    return {
+      basic: (total * 0.6).toFixed(2),
+      housing: (total * 0.3).toFixed(2),
+      transport: (total * 0.1).toFixed(2),
+    };
+  };
+
+  const salaryBreakdown = calculateSalaryBreakdown(salary || "0");
 
   const sendInvitation = useMutation({
     mutationFn: async (data: z.infer<typeof formSchema>) => {
@@ -351,24 +365,68 @@ export function InvitationDialog({ open, onOpenChange, template }: InvitationDia
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="salary"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Annual Salary (USD) *</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="number"
-                      placeholder="100000"
-                      {...field}
-                      data-testid="input-invitation-salary"
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {isFullTimeDifc ? (
+              <div className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="salary"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Total Annual Salary (AED) *</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          placeholder="300000"
+                          {...field}
+                          data-testid="input-invitation-salary"
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="space-y-3 pl-4 border-l-2 border-muted">
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="text-sm text-muted-foreground">Basic Salary (60%)</label>
+                    <div className="text-sm font-medium" data-testid="text-basic-salary">
+                      AED {salaryBreakdown.basic}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="text-sm text-muted-foreground">Housing Allowance (30%)</label>
+                    <div className="text-sm font-medium" data-testid="text-housing-allowance">
+                      AED {salaryBreakdown.housing}
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="text-sm text-muted-foreground">Transport Allowance (10%)</label>
+                    <div className="text-sm font-medium" data-testid="text-transport-allowance">
+                      AED {salaryBreakdown.transport}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <FormField
+                control={form.control}
+                name="salary"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Annual Salary (USD) *</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="100000"
+                        {...field}
+                        data-testid="input-invitation-salary"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
 
             <div className="grid grid-cols-3 gap-4">
               <FormField
