@@ -69,7 +69,7 @@ export default function DashboardNew() {
           className="border-2 border-white"
         >
           <Send className="w-4 h-4 mr-2" />
-          Send Invitation
+          Add New Joiner
         </Button>
       </div>
 
@@ -133,7 +133,7 @@ export default function DashboardNew() {
               </p>
               <Button onClick={openTemplateSelector} className="border-2 border-white" data-testid="button-send-invitation-invitations">
                 <Send className="w-4 h-4 mr-2" />
-                Send Invitation
+                Add New Joiner
               </Button>
             </CardContent>
           </Card>
@@ -186,7 +186,7 @@ export default function DashboardNew() {
               </p>
               <Button onClick={openTemplateSelector} className="border-2 border-white" data-testid="button-send-invitation-joiners">
                 <Send className="w-4 h-4 mr-2" />
-                Send Invitation
+                Add New Joiner
               </Button>
             </CardContent>
           </Card>

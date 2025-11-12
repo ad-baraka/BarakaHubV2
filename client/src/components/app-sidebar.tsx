@@ -19,19 +19,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { useInvitation } from "@/contexts/invitation-context";
 import { TEMPLATES } from "@shared/templates";
 
-const hrMenuItems = [
-  {
-    title: "New Joiner Dashboard",
-    url: "/",
-    icon: Home,
-  },
-  {
-    title: "Onboarding Documents",
-    url: "/documents",
-    icon: FileText,
-  },
-];
-
 const templateList = Object.values(TEMPLATES);
 
 export function AppSidebar() {
@@ -58,17 +45,15 @@ export function AppSidebar() {
                   </CollapsibleTrigger>
                   <CollapsibleContent>
                     <SidebarMenuSub>
-                      {hrMenuItems.map((item) => (
-                        <SidebarMenuSubItem key={item.title}>
-                          <SidebarMenuSubButton asChild isActive={location === item.url}>
-                            <Link href={item.url} data-testid={`link-${item.title.toLowerCase().replace(/ /g, '-')}`}>
-                              <item.icon />
-                              <span>{item.title}</span>
-                            </Link>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
-                      
+                      <SidebarMenuSubItem key="new-joiner-dashboard">
+                        <SidebarMenuSubButton asChild isActive={location === "/"}>
+                          <Link href="/" data-testid="link-new-joiner-dashboard">
+                            <Home />
+                            <span>New Joiner Dashboard</span>
+                          </Link>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+
                       <Collapsible open={isSendInvitationOpen} onOpenChange={setIsSendInvitationOpen} className="group/send-invitation">
                         <SidebarMenuSubItem>
                           <CollapsibleTrigger asChild>
@@ -94,6 +79,15 @@ export function AppSidebar() {
                           </CollapsibleContent>
                         </SidebarMenuSubItem>
                       </Collapsible>
+
+                      <SidebarMenuSubItem key="onboarding-documents">
+                        <SidebarMenuSubButton asChild isActive={location === "/documents"}>
+                          <Link href="/documents" data-testid="link-onboarding-documents">
+                            <FileText />
+                            <span>Onboarding Documents</span>
+                          </Link>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
                     </SidebarMenuSub>
                   </CollapsibleContent>
                 </SidebarMenuItem>

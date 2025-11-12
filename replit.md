@@ -20,7 +20,7 @@ An automated employee onboarding platform that streamlines the new hire process 
 
 ### Template Selection Methods
 - **Sidebar shortcuts** - Click on a specific template under "Send Invitation" to directly open invitation dialog
-- **Dashboard button** - Click "Send Invitation" button to open template selector, then choose template
+- **Dashboard button** - Click "Add New Joiner" button to open template selector, then choose template
 
 ### Tech Stack
 - **Frontend**: React, Tailwind CSS, Shadcn UI, Wouter (routing), TanStack Query
@@ -119,7 +119,7 @@ The application uses in-memory storage by default. To use PostgreSQL:
 2. Run migrations: `npm run db:push`
 
 ### Testing the Invitation Flow
-1. Click "Send Invitation" on dashboard
+1. Click "Add New Joiner" on dashboard
 2. Select a template from the template selector dialog:
    - Full Time Employee - DIFC
    - Contractor - DIFC
@@ -154,6 +154,8 @@ The application uses in-memory storage by default. To use PostgreSQL:
     - Contractor - Marketing - Opens invitation dialog for marketing contractors
   - Onboarding Documents (/documents) - Document management
 - **Settings** (footer) - Application settings including theme toggle
+
+**Note:** The Send Invitation section appears before Onboarding Documents in the sidebar menu.
 
 ### Key Features
 - Collapsible Human Resources section (open by default)
