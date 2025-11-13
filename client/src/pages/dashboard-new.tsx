@@ -76,45 +76,45 @@ export default function DashboardNew() {
       <div className="grid grid-cols-4 gap-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Joiners</CardTitle>
+            <CardTitle className="text-sm font-medium whitespace-nowrap">Total Joiners</CardTitle>
             <Users className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold" data-testid="text-total-joiners">{stats.totalJoiners}</div>
-            <p className="text-xs text-muted-foreground mt-1">All time</p>
+            <p className="text-xs text-muted-foreground mt-1 whitespace-nowrap">All time</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Pending Documents</CardTitle>
+            <CardTitle className="text-sm font-medium whitespace-nowrap">Pending Documents</CardTitle>
             <Clock className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold" data-testid="text-pending-docs">{stats.pendingDocuments}</div>
-            <p className="text-xs text-muted-foreground mt-1">Awaiting action</p>
+            <p className="text-xs text-muted-foreground mt-1 whitespace-nowrap">Awaiting action</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Signed Offers</CardTitle>
+            <CardTitle className="text-sm font-medium whitespace-nowrap">Signed Offers</CardTitle>
             <CheckCircle className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold" data-testid="text-signed-offers">{stats.signedOffers}</div>
-            <p className="text-xs text-muted-foreground mt-1">This month</p>
+            <p className="text-xs text-muted-foreground mt-1 whitespace-nowrap">This month</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Starting Soon</CardTitle>
+            <CardTitle className="text-sm font-medium whitespace-nowrap">Starting Soon</CardTitle>
             <FileText className="w-4 h-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold" data-testid="text-starting-soon">{stats.startingThisMonth}</div>
-            <p className="text-xs text-muted-foreground mt-1">Next 30 days</p>
+            <p className="text-xs text-muted-foreground mt-1 whitespace-nowrap">Next 30 days</p>
           </CardContent>
         </Card>
       </div>
